@@ -1,0 +1,18 @@
+Referencias,Cantidad,Valor,Footprint
+A1,1,Arduino Nano ESP32 (ABX00092),Module:Arduino_Nano
+J1,1,LiPo 3.7V 500mAh,Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal
+U1,1,TP4056 USB-C c/protección,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical
+SW1,1,Encendido,Button_Switch_THT:SW_Slide_SPDT_Angled_CK_OS102011MA1Q
+U2,1,AP2112K-3.3,Package_TO_SOT_SMD:SOT-23-5
+C1 C2,2,1uF,Capacitor_SMD:C_0805_2012Metric
+C3,1,10uF,Capacitor_SMD:C_0805_2012Metric
+R1 R2 R4,3,100k,Resistor_SMD:R_0805_2012Metric
+C4,1,100nF,Capacitor_SMD:C_0805_2012Metric
+M1,1,Motor vibrador 3V,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+D1,1,1N4148W,Diode_SMD:D_SOD-123
+Q1,1,2N2222 (PN2222A),Package_TO_SOT_THT:TO-92_Inline
+R3,1,1k,Resistor_SMD:R_0805_2012Metric
+U3,1,MAX30102 (cara inferior),Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical
+U4,1,MPU-6050 (GY-521),Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical
+BZ1,1,Buzzer pasivo 80dB,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+SW2,1,Botón,Button_Switch_THT:SW_PUSH_6mm

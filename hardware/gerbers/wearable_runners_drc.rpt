@@ -1,0 +1,101 @@
+** Drc report for wearable_runners.kicad_pcb **
+** Created on 2026-12-11 12:42:59 **
+
+** Found 29 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(128.3200 mm, 131.0000 mm): Reference 'C3'
+    @(127.7350 mm, 131.2613 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(138.5000 mm, 130.3500 mm): Reference 'R2'
+    @(138.2729 mm, 129.7350 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(128.3200 mm, 131.0000 mm): Reference 'C3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.3200 mm, 131.0000 mm): Reference 'C2'
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(130.0000 mm, 131.0000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(138.5000 mm, 132.0000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(127.0000 mm, 131.0000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(143.5000 mm, 130.5000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(156.0000 mm, 141.5000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_THT'.
+    Local override; Severity: warning
+    @(151.7500 mm, 128.2500 mm): Footprint SW2
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(103.5000 mm, 146.5000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(162.7300 mm, 130.3600 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(157.0000 mm, 114.4750 mm): Footprint BZ1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(138.5000 mm, 129.0000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(170.5000 mm, 146.5000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(170.0000 mm, 135.7250 mm): Footprint M1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(156.0000 mm, 138.0000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(170.5000 mm, 103.5000 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(123.0000 mm, 131.0875 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(113.0000 mm, 131.2000 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(163.5225 mm, 138.5000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the library 'Module'.
+    Local override; Severity: warning
+    @(141.9500 mm, 104.8900 mm): Footprint A1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(119.0000 mm, 131.0000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
+    Local override; Severity: warning
+    @(103.5500 mm, 136.0000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(166.0000 mm, 105.6250 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_THT'.
+    Local override; Severity: warning
+    @(120.0000 mm, 144.5000 mm): Footprint SW1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(134.3750 mm, 141.0000 mm): Footprint U3
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(100.0000 mm, 147.0000 mm): Line on Edge.Cuts
+    @(99.9100 mm, 108.5700 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(100.0000 mm, 147.0000 mm): Line on Edge.Cuts
+    @(110.3300 mm, 116.4500 mm): Line on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

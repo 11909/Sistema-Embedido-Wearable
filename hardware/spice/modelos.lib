@@ -1,0 +1,10 @@
+* Modelos SPICE del wearable IoT
+.model Q2N2222 NPN(IS=14.34F XTI=3 EG=1.11 VAF=74.03 BF=255.9 NE=1.307 ISE=14.34F IKF=0.2847 XTB=1.5 BR=6.092 NC=2 ISC=0 IKR=0 RC=1 CJC=7.306P MJC=0.3416 VJC=0.75 FC=0.5 CJE=22.01P MJE=0.377 VJE=0.75 TR=46.91N TF=411.1P ITF=0.6 VTF=1.7 XTF=3 RB=10)
+.model D1N4148 D(IS=4.352n N=1.906 BV=110 IBV=0.0001 RS=0.6458 CJO=0.7048p VJ=0.869 M=0.03 FC=0.5 TT=3.48n)
+* AP2112K-3.3 modelo de comportamiento: 3.3 V, Rdo 0.4 ohm, Iq 55 uA, EN activo > 1 V
+.subckt AP2112 VIN GND EN VOUT
+Breg n1 GND V = (V(EN,GND) > 1.0) ? min(3.3, max(V(VIN,GND), 0)) : 0
+Vsense n1 n2 0
+Rdo n2 VOUT 0.4
+Bin VIN GND I = I(Vsense) + 55u
+.ends

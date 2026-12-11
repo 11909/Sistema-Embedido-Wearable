@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Wearable IoT para Runners - ESCOM",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "chip-max30102", "id": "max", "top": -30, "left": -260, "attrs": { "bpm": "75", "movimiento": "0" } },
+    { "type": "wokwi-mpu6050", "id": "mpu", "top": 110, "left": -300, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "vbat", "top": 280, "left": -250, "attrs": { "value": "574" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": -80, "left": 260, "attrs": { "volume": "0.2" } },
+    { "type": "wokwi-led", "id": "motor", "top": 60, "left": 280, "attrs": { "color": "orange", "label": "Motor haptico" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 150, "left": 250, "rotate": 90, "attrs": { "value": "1000" } },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 230, "left": 250, "attrs": { "color": "green", "label": "Cadencia" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "max:VIN", "esp:3V3.1", "red", [] ],
+    [ "max:GND", "esp:GND.1", "black", [] ],
+    [ "max:SDA", "esp:11", "blue", [] ],
+    [ "max:SCL", "esp:12", "gold", [] ],
+    [ "max:INT", "esp:6", "gray", [] ],
+
+    [ "mpu:VCC", "esp:3V3.1", "red", [] ],
+    [ "mpu:GND", "esp:GND.1", "black", [] ],
+    [ "mpu:SDA", "esp:11", "blue", [] ],
+    [ "mpu:SCL", "esp:12", "gold", [] ],
+    [ "mpu:INT", "esp:7", "gray", [] ],
+    [ "mpu:AD0", "esp:GND.1", "black", [] ],
+
+    [ "vbat:VCC", "esp:3V3.1", "red", [] ],
+    [ "vbat:GND", "esp:GND.1", "black", [] ],
+    [ "vbat:SIG", "esp:1", "purple", [] ],
+
+    [ "bz:2", "esp:18", "green", [] ],
+    [ "bz:1", "esp:GND.1", "black", [] ],
+
+    [ "esp:9", "r3:1", "orange", [] ],
+    [ "r3:2", "motor:A", "orange", [] ],
+    [ "motor:C", "esp:GND.1", "black", [] ],
+
+    [ "btn:1.l", "esp:5", "green", [] ],
+    [ "btn:2.l", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

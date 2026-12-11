@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "Wearable")(type "KiCad")(uri "${KIPRJMOD}/Wearable.kicad_sym")(options "")(descr "Símbolos del wearable"))
+)

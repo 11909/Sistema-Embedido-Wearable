@@ -1,0 +1,9 @@
+{
+  "name": "MAX30102",
+  "author": "Wearable IoT para Runners",
+  "pins": ["VIN", "GND", "SCL", "SDA", "INT"],
+  "controls": [
+    { "id": "bpm", "label": "Frecuencia cardiaca (lpm)", "type": "range", "min": 40, "max": 200, "step": 1 },
+    { "id": "movimiento", "label": "Artefacto de movimiento (%)", "type": "range", "min": 0, "max": 100, "step": 5 }
+  ]
+}
