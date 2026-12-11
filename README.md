@@ -3,6 +3,7 @@
 Sistema embebido wearable IoT de bajo costo con filtrado adaptativo LMS y predicción de zonas cardíacas mediante redes neuronales NARX para el entrenamiento de corredores.
 
 **ESCOM-IPN — IoT Embedded Systems**
+Aparicio Arenas Víctor Eduardo | Mendez Rosales Miguel Angel | Nuñez Moreno Angel Gabriel | Quecholac Flores Miguel Angel
 
 [![Simular en Wokwi](https://img.shields.io/badge/Simular_en-Wokwi-0a7d8c?style=for-the-badge&logo=espressif&logoColor=white)](https://wokwi.com/projects/483147641770660865)
 
@@ -39,9 +40,5 @@ Sistema embebido wearable IoT de bajo costo con filtrado adaptativo LMS y predic
 - [ ] Backend en la nube
 - [ ] Validación experimental
 
-## Integrantes
 
-- Aparicio Arenas Víctor Eduardo
-- Mendez Rosales Miguel Angel
-- Nuñez Moreno Angel Gabriel
-- Quecholac Flores Miguel Angel
+
