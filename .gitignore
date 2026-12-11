@@ -17,6 +17,13 @@ __pycache__/
 .venv/
 venv/
 
+# Salidas generadas por las pruebas del filtro LMS
+tests/lms/datos_sinteticos.csv
+tests/lms/salida_cpp.csv
+tests/lms/test_lms
+tests/lms/test_lms.exe
+ml_models/notebooks/lms/salida_lms.csv
+
 # MATLAB
 *.asv
 

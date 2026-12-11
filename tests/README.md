@@ -12,5 +12,6 @@ Resultados del plan de validación experimental.
 
 | Carpeta | Contenido |
 |---------|-----------|
+| [`lms/`](lms/) | Prueba en PC de `firmware/lms/lms_filter.h` contra los datos sintéticos de la simulación (esperado: SNR de -9.66 a 5.27 dB) |
 | `firmware/` | Pruebas del firmware |
 | `resultados_experimentales/` | Mediciones y resultados de campo |

@@ -4,7 +4,7 @@ Sistema embebido wearable IoT de bajo costo con filtrado adaptativo LMS y predic
 
 **ESCOM-IPN — IoT Embedded Systems**
 
-[![Simular en Wokwi](https://img.shields.io/badge/Simular_en-Wokwi-0a7d8c?style=for-the-badge&logo=espressif&logoColor=white)](https://wokwi.com/projects/ID_DEL_PROYECTO)
+[![Simular en Wokwi](https://img.shields.io/badge/Simular_en-Wokwi-0a7d8c?style=for-the-badge&logo=espressif&logoColor=white)](https://wokwi.com/projects/483147641770660865)
 
 ## Arquitectura
 
@@ -32,7 +32,8 @@ Sistema embebido wearable IoT de bajo costo con filtrado adaptativo LMS y predic
 
 - [x] Diseño de hardware en KiCad y simulación SPICE
 - [x] Firmware de prueba simulado en Wokwi (`firmware/simulacion_wokwi`)
-- [ ] Filtro adaptativo LMS
+- [x] Filtro adaptativo LMS: diseño, simulación e integración en el firmware (`firmware/lms`, `ml_models/notebooks/lms`)
+- [ ] Validación del filtro LMS con datos reales
 - [ ] Servidor BLE GATT, Hardware Timer del metrónomo y OTA
 - [ ] Red NARX y aplicación móvil
 - [ ] Backend en la nube

@@ -2,6 +2,19 @@
   Wearable IoT para Runners - firmware de prueba para la simulación en Wokwi
   ESCOM-IPN, IoT Embedded Systems
 
+  VERSIÓN CON FILTRO LMS (sección 6.1). Cambios respecto al firmware del anexo 13.5:
+    - tareaSensores pasa la señal IR por lms_filter.h (pasa-banda 0.5-5 Hz + NLMS
+      de 3 ejes, M = 16, mu = 0.02) antes del detector de latidos.
+    - MAX30102: promedio de 2 muestras en el FIFO -> 50 muestras/s efectivas,
+      igual que el lazo de 50 Hz, y se vacía el FIFO en cada lectura.
+    - MPU-6050: filtro paso bajo interno de 10 Hz para que el impacto de la
+      zancada no se doble (aliasing) al muestrear a 50 Hz.
+    - WOKWI_REF_SINTETICA: en Wokwi el MPU-6050 no se mueve, así que se suma una
+      aceleración triangular de 2.83 Hz (la misma frecuencia del artefacto del
+      chip MAX30102) para poder ver al LMS trabajar. Solo entra al LMS: la cadencia
+      se calcula con la aceleración real. Poner en 0 en el hardware real.
+    - Botón con antirrebote al presionar y al soltar (Wokwi simula el rebote).
+
   Wokwi no tiene el Arduino Nano ESP32, así que se usa una ESP32-S3-DevKitC-1,
   que lleva el mismo microcontrolador (ESP32-S3). Los GPIO son los mismos a los
   que van conectados los pines del Nano ESP32 en el esquemático de KiCad:
@@ -28,6 +41,10 @@
 
 #include <Arduino.h>
 #include <Wire.h>
+#include "lms_filter.h"
+
+#define USAR_LMS             1   // 0 = detector original sin filtro (para comparar)
+#define WOKWI_REF_SINTETICA  1   // 1 solo en Wokwi; 0 en el wearable real
 
 // ---------------- Pines ----------------
 #define PIN_SDA      11
@@ -56,7 +73,7 @@ typedef struct {
   bool     max_ok, mpu_ok;
 } Estado;
 
-static Estado estado = {0};
+static Estado estado = {};
 static SemaphoreHandle_t mtxEstado;
 static SemaphoreHandle_t mtxI2C;
 static volatile uint16_t cadenciaObjetivo = 170;
@@ -83,7 +100,8 @@ static bool iniciarMAX30102() {
   if (!i2cLeer(MAX30102_ADDR, 0xFF, &id, 1) || id != 0x15) return false;
   i2cEscribir(MAX30102_ADDR, 0x09, 0x40);   // reset
   delay(10);
-  i2cEscribir(MAX30102_ADDR, 0x08, 0x10);   // FIFO: rollover
+  i2cEscribir(MAX30102_ADDR, 0x08, 0x30);   // FIFO: promedio de 2 muestras + rollover
+                                            // (100 sps / 2 = 50 sps, igual que FS_HZ)
   i2cEscribir(MAX30102_ADDR, 0x09, 0x03);   // modo SpO2 (rojo + IR)
   i2cEscribir(MAX30102_ADDR, 0x0A, 0x27);   // 100 muestras/s, 18 bits
   i2cEscribir(MAX30102_ADDR, 0x0C, 0x24);   // corriente LED rojo
@@ -96,8 +114,30 @@ static bool iniciarMPU6050() {
   if (!i2cLeer(MPU6050_ADDR, 0x75, &id, 1) || id != 0x68) return false;
   i2cEscribir(MPU6050_ADDR, 0x6B, 0x00);    // salir de reposo
   i2cEscribir(MPU6050_ADDR, 0x1C, 0x10);    // acelerómetro +-8 g
+  i2cEscribir(MPU6050_ADDR, 0x1A, 0x05);    // DLPF de 10 Hz (antialias para 50 Hz)
   return true;
 }
+
+// Lee todas las muestras pendientes del FIFO del MAX30102 y devuelve la más
+// reciente en b[0..5]. Así el PPG no se atrasa respecto al acelerómetro.
+static bool leerFifoMAX30102(uint8_t *b) {
+  uint8_t ptr[3];                                  // WR_PTR, OVF_COUNTER, RD_PTR
+  if (!i2cLeer(MAX30102_ADDR, 0x04, ptr, 3)) return false;
+  uint8_t n = (ptr[0] - ptr[2]) & 0x1F;
+  if (n == 0) n = 1;
+  bool ok = true;
+  for (uint8_t i = 0; i < n && ok; i++) ok = i2cLeer(MAX30102_ADDR, 0x07, b, 6);
+  return ok;
+}
+
+static LmsPpg lms;                                 // filtro adaptativo (sección 6.1)
+
+#if WOKWI_REF_SINTETICA
+static float triangular(float fase) {              // -1..1, igual que tri() del chip
+  fase -= (int)fase;
+  return fase < 0.5f ? 4 * fase - 1 : 3 - 4 * fase;
+}
+#endif
 
 // ---------------- Tarea: sensores ----------------
 void tareaSensores(void *p) {
@@ -120,17 +160,35 @@ void tareaSensores(void *p) {
     uint32_t ir = 0;
 
     xSemaphoreTake(mtxI2C, portMAX_DELAY);
-    bool okMax = i2cLeer(MAX30102_ADDR, 0x07, b, 6);
+    bool okMax = leerFifoMAX30102(b);
     uint8_t a[6];
     bool okMpu = i2cLeer(MPU6050_ADDR, 0x3B, a, 6);
     xSemaphoreGive(mtxI2C);
+    // ---- MPU-6050: aceleración en g (referencia del LMS) ----
+    float gx = 0, gy = 0, gz = 0;
+    if (okMpu) {
+      int16_t ax = (a[0] << 8) | a[1], ay = (a[2] << 8) | a[3], az = (a[4] << 8) | a[5];
+      gx = ax / 4096.0f; gy = ay / 4096.0f; gz = az / 4096.0f;   // +-8 g
+    }
+    // Referencia de movimiento del LMS. En Wokwi se le suma un braceo sintético;
+    // la cadencia usa siempre gx, gy, gz reales para no contar pasos falsos.
+    float refX = gx;
+#if WOKWI_REF_SINTETICA
+    refX += triangular(ahora * 2.83f / 1000.0f);  // braceo sintético a 2.83 Hz
+#endif
 
     // ---- MAX30102: latidos ----
     if (okMax) {
       ir = ((uint32_t)(b[3] & 0x03) << 16) | ((uint32_t)b[4] << 8) | b[5];
+#if USAR_LMS
+      // pasa-banda + cancelación del ruido de movimiento; ya sale sin línea base
+      float ac = lms.procesar((float)ir, refX, gy, gz);
+      (void)dcIR;
+#else
       if (dcIR == 0) dcIR = ir;
       dcIR += (ir - dcIR) / 25.0f;              // línea base (paso bajo)
       float ac = ir - dcIR;                      // componente pulsátil
+#endif
       umbral = 0.95f * umbral + 0.05f * (fabsf(ac) * 0.6f + 50);
       // latido = cruce ascendente del umbral, periodo refractario de 300 ms
       if (acPrev < umbral && ac >= umbral && ahora - tUltLatido > 300) {
@@ -152,8 +210,6 @@ void tareaSensores(void *p) {
 
     // ---- MPU-6050: pasos ----
     if (okMpu) {
-      int16_t ax = (a[0] << 8) | a[1], ay = (a[2] << 8) | a[3], az = (a[4] << 8) | a[5];
-      float gx = ax / 4096.0f, gy = ay / 4096.0f, gz = az / 4096.0f;   // +-8 g
       acel = sqrtf(gx * gx + gy * gy + gz * gz);
       dcAcel += (acel - dcAcel) / 50.0f;
       float d = acel - dcAcel;
@@ -211,16 +267,18 @@ void tareaAlertas(void *p) {
 void tareaBoton(void *p) {
   const uint16_t opciones[3] = {160, 170, 180};
   uint8_t idx = 1;
-  bool anterior = HIGH;
   for (;;) {
-    bool actual = digitalRead(PIN_BOTON);
-    if (anterior == HIGH && actual == LOW) {    // flanco de bajada = pulsación
-      idx = (idx + 1) % 3;
-      cadenciaObjetivo = opciones[idx];
-      Serial.printf(">> Cadencia objetivo: %u pasos/min\n", cadenciaObjetivo);
-      vTaskDelay(pdMS_TO_TICKS(200));           // antirrebote
+    if (digitalRead(PIN_BOTON) == LOW) {        // posible pulsación
+      vTaskDelay(pdMS_TO_TICKS(30));            // antirrebote al presionar
+      if (digitalRead(PIN_BOTON) == LOW) {      // sigue presionado: pulsación válida
+        idx = (idx + 1) % 3;
+        cadenciaObjetivo = opciones[idx];
+        Serial.printf(">> Cadencia objetivo: %u pasos/min\n", cadenciaObjetivo);
+        while (digitalRead(PIN_BOTON) == LOW)   // esperar a que se suelte
+          vTaskDelay(pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(50));          // antirrebote al soltar
+      }
     }
-    anterior = actual;
     vTaskDelay(pdMS_TO_TICKS(20));
   }
 }
